@@ -56,6 +56,7 @@ def build(seed: int = 7):
         month = MONTHS[i % 12]
         day = (i // 12) % 31 + 1
         cases.append((f"{day} {month} সভা হবে।", f"{word(day)} {month} সভা হবে।"))
+    cases.append(("১০০ টাকা", "একশো টাকা"))  # one hundred, the 1,000th case
     return cases
 
 

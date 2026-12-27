@@ -38,5 +38,5 @@ def test_generated_set_accuracy():
         if canon(normalize(src)) == canon(expected):
             passed[k] += 1
     n, p = sum(total.values()), sum(passed.values())
-    assert n == 999
+    assert n == 1000
     assert p / n >= 0.98, {k: f"{passed[k]}/{total[k]}" for k in total}
