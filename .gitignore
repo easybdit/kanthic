@@ -1,0 +1,9 @@
+# datasets and model weights stay out of git
+data/
+*.wav
+*.zip
+*.pth
+*.onnx
+*.ckpt
+__pycache__/
+.env
