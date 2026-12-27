@@ -14,6 +14,7 @@ from fastapi import FastAPI, HTTPException
 from fastapi.responses import Response
 from pydantic import BaseModel, Field
 
+from normalizer import normalize
 from tokenizer import Tokenizer
 
 SAMPLE_RATE = 22050
@@ -45,6 +46,11 @@ app = FastAPI(title="Kanthic inference", version="0.1.0")
 class TTSRequest(BaseModel):
     text: str = Field(min_length=1, max_length=MAX_CHARS)
     voice: str = "male"
+    normalize: bool = True
+
+
+class NormalizeRequest(BaseModel):
+    text: str = Field(min_length=1, max_length=MAX_CHARS)
 
 
 @app.get("/healthz")
@@ -52,12 +58,18 @@ def healthz() -> dict:
     return {"ok": True, "voices": sorted(VOICES)}
 
 
+@app.post("/v1/normalize")
+def normalize_endpoint(req: NormalizeRequest) -> dict:
+    return {"text": normalize(req.text)}
+
+
 @app.post("/v1/tts")
 def tts(req: TTSRequest) -> Response:
     if req.voice not in VOICES:
         raise HTTPException(404, f"unknown voice: {req.voice}")
     session, tokenizer = VOICES[req.voice]
-    ids = tokenizer.encode(req.text)
+    text = normalize(req.text) if req.normalize else req.text
+    ids = tokenizer.encode(text)
     if not tokenizer.has_speech(ids):
         raise HTTPException(422, "no Bangla characters in text")
     x = np.array([ids], dtype=np.int64)

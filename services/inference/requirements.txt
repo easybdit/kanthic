@@ -4,3 +4,4 @@ onnxruntime
 numpy
 soundfile
 pydantic
+bangla-normalizer
