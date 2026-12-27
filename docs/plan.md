@@ -160,7 +160,7 @@ Recording voice talents (Phase 4) can start while the panel is built in Phase 3,
 The biggest risk is voice quality from limited open Bangladeshi data, which your own recordings fix; the second is licence drift in the data chain behind each model.
 
 - **Data behind models:** IndicF5 was trained on Rasa, IndicTTS, LIMMITS and IndicVoices-R; Rasa is CC BY 4.0; the LIMMITS terms are still unconfirmed and must be checked before IndicF5 is used in a hosted service.
-- **OpenSLR 37 details:** its pages list no speaker count, hours or sample rate; measure them after download.
+- **OpenSLR 37 details (measured 27 Dec 2026):** bn-BD is 1,891 clips, 2.94 hours, 6 speakers (largest about 47 minutes), 48 kHz mono, 97,171 characters of text, no missing audio. The zip is 559 MiB, not 3 hours of audio, so the data is small for one voice; resample to 22.05 kHz for VITS, and plan Phase 4 recordings to add most of the hours.
 - **CPU speed:** the Phase 1 target is unmeasured; if VITS on a 4 vCPU server misses it, smaller models or more cores are the fallback.
 - **Accent:** IndicVoices-R and IIT Madras data are Indian Bengali; too much of it can pull voices away from a Bangladeshi accent.
 - **Gated downloads:** IndicF5, Indic Parler-TTS and IndicVoices-R ask you to accept terms on Hugging Face before download.

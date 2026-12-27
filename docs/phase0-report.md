@@ -23,7 +23,7 @@ The IIT Madras notice to ship, from [its licence](https://www.iitm.ac.in/donlab/
 
 - **Core:** OpenSLR 37 bn-BD (about 559 MiB) and your own recordings of 2 to 4 Bangladeshi voice talents.
 - **Optional, Phase 4:** IndicVoices-R Bengali, filtered Common Voice Bengali, IIT Madras data for pretraining only, since its accent is Indian Bengali.
-- **Measurement:** tools/phase0/measure\_dataset.py reports hours, speakers, sample rate and broken rows; run it on a server or in a Kaggle notebook.
+- **Measurement:** tools/phase0/measure\_dataset.py reports hours, speakers, sample rate and broken rows. Run on logserver2, 27 December 2026, for bn-BD: 1,891 clips, 2.94 hours, 6 speakers (largest about 47 minutes), 48 kHz mono, no missing audio. Plan for 22.05 kHz resampling and for more hours from recordings.
 
 ## Licence
 
