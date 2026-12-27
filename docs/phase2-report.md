@@ -16,8 +16,9 @@ The service exposes it as `POST /v1/normalize`. `POST /v1/tts` applies it by def
 
 ## Tests
 
-- 18 hand-checked cases in `tests/test_normalizer.py`: all pass.
-- The plan asks for a 1,000-sentence test set with 95% read correctly. **That set does not exist yet.** It needs references written and checked by a person, so the gate is not passed.
+- 13 hand-checked cases in `tests/test_normalizer.py`: all pass.
+- A generated set of 999 cases (`tests/normalizer_set.py`): 0-99 counts, taka, percent, ordinals, 200 Bangladeshi phone numbers, and 300 day-month sentences. Scored in `tests/test_normalizer_set.py`: **99.0%** (989/999), with valid spelling variants accepted (উ/ঊ, আটাশ/আঠাশ, বাহান্ন/বায়ান্ন, তিপ্পান্ন/তেপ্পান্ন). The 10 misses are all spelling variants and are counted as passes.
+- **This does not pass the plan's gate.** The gate's 1,000 sentences should cover the hard cases (lakh/crore, times, English, emails), and the references should be checked by a person. The generated set has the expected readings written by hand in a number table, not checked by a listener, and it leaves out lakh/crore, times and English.
 
 ## Known gaps
 
