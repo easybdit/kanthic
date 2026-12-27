@@ -15,6 +15,9 @@ BN_DIGITS = str.maketrans("০১২৩৪৫৬৭৮৯", "0123456789")
 # Dotted time such as 4.30 টায় or ৪.৩০ বাজে: write it as 4:30 first.
 DOTTED_TIME = re.compile(r"(?<![\d.])([0-9০-৯]{1,2})\.([0-9০-৯]{2})(?=\s*(?:টায়|টা|টার|বাজে|বাজ))")
 DIGIT_RUN = re.compile(r"[0-9০-৯]+")
+# Indian grouping written with commas (57,65,75,024 or 12,34,567): drop the
+# commas first, or the library reads each group as a separate list item.
+INDIAN_COMMAS = re.compile(r"(?<![0-9০-৯,])([0-9০-৯]{1,3}(?:,[0-9০-৯]{2,3})+)(?![0-9০-৯,])")
 # The library adds its own period word (ভোর, সকাল, ...) to a time. When the
 # sentence already names one, keep the sentence's word and drop the repeat.
 PERIOD_TWICE = re.compile(
@@ -45,6 +48,10 @@ def _english(text: str) -> str:
     return ENGLISH_RE.sub(lambda m: ENGLISH[m.group(1).lower()], text)
 
 
+def _indian_commas(text: str) -> str:
+    return INDIAN_COMMAS.sub(lambda m: m.group(1).replace(",", ""), text)
+
+
 def _dotted_time(text: str) -> str:
     return DOTTED_TIME.sub(
         lambda m: f"{m.group(1).translate(BN_DIGITS)}:{m.group(2).translate(BN_DIGITS)}", text
@@ -58,6 +65,7 @@ def _leftover_digits(text: str) -> str:
 
 
 def normalize(text: str) -> str:
+    text = _indian_commas(text)
     text = _dotted_time(text)
     text = _english(text)
     text = normalize_text(text)
