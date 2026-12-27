@@ -7,3 +7,6 @@ data/
 *.ckpt
 __pycache__/
 .env
+# Voice models (large, not in git)
+services/inference/voices/
+services/inference/models/
